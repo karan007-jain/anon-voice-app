@@ -8,7 +8,7 @@ const dev = process.env.NODE_ENV !== 'production'
 const hostname = 'localhost'
 const port = process.env.PORT || 3000
 
-const app = next({ dev: true, hostname, port })
+const app = next({ dev, hostname, port })
 const handler = app.getRequestHandler()
 
 // Store active rooms and their participants
