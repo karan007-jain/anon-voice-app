@@ -30,22 +30,17 @@ export const useWebRTC = ({ roomCode, userId }: UseWebRTCProps) => {
 
     // Get user media (microphone)
     const getUserMedia = useCallback(async () => {
-
-        navigator.mediaDevices.getUserMedia({ audio: true })
-            .then((e) => alert("Permissions granted"))
-            .catch((e) => alert("Permissions Denied"))
-
         try {
             const stream = await navigator.mediaDevices.getUserMedia({
                 audio: true,
                 video: false
             })
-            alert(stream)
+            console.log('Microphone access granted', stream)
             localStreamRef.current = stream
             return stream
         } catch (err) {
             console.error('Error accessing microphone:', err)
-            setError('Unable to access microphone')
+            setError('Unable to access microphone. Please allow microphone permissions.')
             throw err
         }
     }, [])
@@ -105,7 +100,7 @@ export const useWebRTC = ({ roomCode, userId }: UseWebRTCProps) => {
     const initializeConnections = useCallback(async (existingParticipants: string[]) => {
         try {
             await getUserMedia()
-            alert('Please allow microphone access to use voice features')
+            console.log('Initializing connections with participants:', existingParticipants)
 
             for (const participantId of existingParticipants) {
                 const peerConnection = createPeerConnection(participantId)

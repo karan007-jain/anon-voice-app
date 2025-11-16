@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardBody, CardHeader } from '@heroui/card';
+import { Card, CardBody, CardHeader } from '@heroui/react';
 import { Button, Input } from '@heroui/react';
 
 import { Mic, Users, Zap } from 'lucide-react';
@@ -33,11 +33,11 @@ export default function HeroSection({ onCreateRoom, onJoinRoom }: HeroSectionPro
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
       <div className="max-w-4xl w-full">
         {/* Hero Content */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
             Voice Connect
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
@@ -97,7 +97,7 @@ export default function HeroSection({ onCreateRoom, onJoinRoom }: HeroSectionPro
               <Button
                 onClick={handleCreateRoom}
                 disabled={!roomName.trim() || isCreating}
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold"
+                className="w-full bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold"
                 size="lg"
               >
                 {isCreating ? 'Creating...' : 'Create & Enter Room'}
@@ -127,7 +127,7 @@ export default function HeroSection({ onCreateRoom, onJoinRoom }: HeroSectionPro
               <Button
                 onClick={handleJoinRoom}
                 disabled={!roomId.trim()}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold"
+                className="w-full bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold"
                 size="lg"
               >
                 Join Room

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardBody } from '@heroui/card';
+import { Card, CardBody } from '@heroui/react';
 import { AlertTriangle, Smartphone, Globe } from 'lucide-react';
 
 interface BrowserCheckProps {
@@ -39,7 +39,7 @@ export default function BrowserCheck({ children }: BrowserCheckProps) {
 
   if (isSupported === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-purple-900 via-blue-900 to-indigo-900">
         <div className="text-white">Checking browser compatibility...</div>
       </div>
     );
@@ -47,7 +47,7 @@ export default function BrowserCheck({ children }: BrowserCheckProps) {
 
   if (!isSupported) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
         <Card className="bg-white/10 backdrop-blur-lg border border-white/20 max-w-2xl">
           <CardBody className="p-8 text-center space-y-6">
             <div className="flex justify-center">

@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client'
-import { SocketEvents } from '@/types'
+
+
 
 let socket: Socket | null = null
 

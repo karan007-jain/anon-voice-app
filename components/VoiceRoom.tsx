@@ -34,9 +34,6 @@ export default function VoiceRoom({ roomCode, userId, onLeave }: VoiceRoomProps)
         if (!socket.connected) {
             socket.connect()
         }
-        navigator.mediaDevices.getUserMedia({ audio: true })
-            .then((e) => alert("Permissions granted"))
-            .catch((e) => alert("Permissions Denied"))
 
         console.log(socket)
 
@@ -100,7 +97,7 @@ export default function VoiceRoom({ roomCode, userId, onLeave }: VoiceRoomProps)
         return (
             <div className="bg-white rounded-lg shadow-lg p-8">
                 <div className="text-center">
-                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-sm mb-6">
                         {joinError}
                     </div>
                     <button
@@ -125,7 +122,7 @@ export default function VoiceRoom({ roomCode, userId, onLeave }: VoiceRoomProps)
                     <span className="text-gray-600">Room Code:</span>
                     <button
                         onClick={copyRoomCode}
-                        className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-mono text-lg px-3 py-1 rounded border transition duration-200"
+                        className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-mono text-lg px-3 py-1 rounded-sm border transition duration-200"
                         title="Click to copy"
                     >
                         {roomCode}
@@ -133,7 +130,7 @@ export default function VoiceRoom({ roomCode, userId, onLeave }: VoiceRoomProps)
                 </div>
 
                 {error && (
-                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-sm mb-6">
                         {error}
                     </div>
                 )}
@@ -149,7 +146,7 @@ export default function VoiceRoom({ roomCode, userId, onLeave }: VoiceRoomProps)
                                 <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                                 <span className="font-medium text-blue-800">You</span>
                                 {isMuted && (
-                                    <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">
+                                    <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-sm">
                                         Muted
                                     </span>
                                 )}
